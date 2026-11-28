@@ -3,6 +3,8 @@ import '../location/area_location.dart';
 import '../tournament/tournament_status.dart';
 import 'team_models.dart';
 
+export 'registration_public_models.dart';
+
 const Object _keep = Object();
 
 String? _str(Object? v) => v is String && v.isNotEmpty ? v : null;
@@ -305,5 +307,3 @@ class Registration {
   @override
   int get hashCode => jsonEncode(toJson()).hashCode;
 }
-
-export 'registration_public_models.dart';
