@@ -214,7 +214,8 @@ class SearchNotifier extends Notifier<SearchState> {
     required String signature,
     required bool more,
   }) async {
-    final seq = ++_seq[category]!;
+    final int seq = _seq[category]! + 1;
+    _seq[category] = seq;
     final before = read();
     write(
       more
