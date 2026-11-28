@@ -89,7 +89,7 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 
 ## Screen list
 
-**105 screens: 13 built, 92 planned.**
+**105 screens: 16 built, 89 planned.**
 
 ### Main tabs
 
@@ -126,7 +126,7 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 | Nearby map | `/map` | Anyone | 3.2 | Planned |
 | Tournament calendar | `/calendar` | Anyone | 4.7 | Planned |
 | Scan QR code | `/scan` | Anyone | 4.4 | Planned |
-| Search | `/search` | Anyone | 1.6 | Planned |
+| Search | `/search` | Anyone | 1.6 | Built |
 
 ### Community
 
@@ -141,8 +141,8 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
-| Create a tournament | `/create/tournament` | Permission: createTournament | 1.3 | Planned |
-| Create a team | `/create/team` | Permission: registerTeam | 1.7 | Planned |
+| Create a tournament | `/create/tournament` | Permission: createTournament | 1.3 | Built |
+| Create a team | `/create/team` | Permission: registerTeam | 1.7 | Built |
 | Create a club | `/create/club` | Signed in | 2.7 | Planned |
 | Player profile | `/create/player-profile` | Signed in | 2.5 | Planned |
 | Coach profile | `/create/coach-profile` | Signed in | 3.3 | Planned |
@@ -154,10 +154,10 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
-| My tournaments | `/my-sports/tournaments` | Signed in | 1.3 | Planned |
-| My teams | `/my-sports/teams` | Signed in | 1.7 | Planned |
+| My tournaments | `/my-sports/tournaments` | Signed in | 1.3 | Built |
+| My teams | `/my-sports/teams` | Signed in | 1.7 | Built |
 | My matches | `/my-sports/matches` | Signed in | 2.1 | Planned |
-| My registrations | `/my-sports/registrations` | Signed in | 1.7 | Planned |
+| My registrations | `/my-sports/registrations` | Signed in | 1.7 | Built |
 | Following | `/my-sports/following` | Signed in | 2.18 | Planned |
 | Career and statistics | `/my-sports/career` | Signed in | 2.17 | Planned |
 | Digital ID card | `/my-sports/id` | Signed in | 4.4 | Planned |
@@ -167,9 +167,9 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
-| Tournament | `/t/:id` | Anyone | 1.3 | Planned |
+| Tournament | `/t/:id` | Anyone | 1.3 | Built |
 | Tournament rules | `/t/:id/rules` | Anyone | 1B.1 | Planned |
-| Register a team | `/t/:id/register` | Permission: registerTeam | 1.7 | Planned |
+| Register a team | `/t/:id/register` | Permission: registerTeam | 1.7 | Built |
 | Awards | `/t/:id/awards` | Anyone | 2.8 | Planned |
 | Gallery and highlights | `/t/:id/gallery` | Anyone | 4.6 | Planned |
 | Sponsors | `/t/:id/sponsors` | Anyone | 4.2 | Planned |
@@ -181,7 +181,7 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 |---|---|---|---|---|
 | Manage tournament | `/t/:id/manage` | Permission: editTournament | 1.3 | Planned |
 | Edit tournament | `/t/:id/manage/edit` | Permission: editTournament | 1.3 | Planned |
-| Teams and registrations | `/t/:id/manage/teams` | Permission: manageRegistrations | 1.7 | Planned |
+| Teams and registrations | `/t/:id/manage/teams` | Permission: manageRegistrations | 1.7 | Built |
 | Fixtures | `/t/:id/manage/fixtures` | Permission: manageFixtures | 1.8 | Planned |
 | Matches and results | `/t/:id/manage/matches` | Permission: manageFixtures | 1.9 | Planned |
 | Rules builder | `/t/:id/manage/rules` | Permission: editTournament | 1B.1 | Planned |
@@ -205,9 +205,9 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
-| Team | `/team/:id` | Anyone | 1.7 | Planned |
-| Team squad | `/team/:id/squad` | Signed in | 1.7 | Planned |
-| Edit team | `/team/:id/edit` | Signed in | 1.7 | Planned |
+| Team | `/team/:id` | Anyone | 1.7 | Built |
+| Team squad | `/team/:id/squad` | Signed in | 1.7 | Built |
+| Edit team | `/team/:id/edit` | Signed in | 1.7 | Built |
 
 ### Player
 
@@ -272,14 +272,14 @@ CREATE WIZARD (5 to 10 min)   SCORE MATCH  (offline ready)
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
 | No access | `/no-access` | Anyone | 0.3 | Built |
-| Notifications | `/notifications` | Signed in | 1.13 | Planned |
+| Notifications | `/notifications` | Signed in | 1.13 | Built |
 | Report | `/report/:type/:id` | Signed in | 1.15 | Planned |
 
 ### Admin
 
 | Screen | Path | Access | Step | Status |
 |---|---|---|---|---|
-| Admin dashboard | `/admin` | Permission: viewAnalytics | 1.14 | Planned |
+| Admin dashboard | `/admin` | Permission: viewAnalytics | 1.14 | Built |
 | Approve tournaments | `/admin/tournaments` | Permission: approveTournament | 1.14 | Planned |
 | Users and organizers | `/admin/users` | Permission: verifyOrganizer | 1.14 | Planned |
 | Reports | `/admin/reports` | Permission: moderateContent | 1.14 | Planned |

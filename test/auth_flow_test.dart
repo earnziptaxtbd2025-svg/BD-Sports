@@ -272,6 +272,29 @@ void main() {
       );
     });
 
+    testWidgets('the set-up offers only Organizer and Player', (tester) async {
+      await start(tester, signedIn: const AppUser(id: 'u2', displayName: ''));
+      expect(find.text('Organizer'), findsOneWidget);
+      expect(find.text('Player'), findsOneWidget);
+      expect(find.text('Fan'), findsNothing);
+    });
+
+    testWidgets('editing the profile saves the area', (tester) async {
+      final c = await start(tester, signedIn: person);
+      await goTo(tester, c, '/profile/edit');
+
+      await tapText(tester, 'Choose your area');
+      await tapText(tester, 'Choose district');
+      await tapText(tester, 'Dinajpur');
+      await tapText(tester, 'Confirm location');
+      await tapText(tester, 'Save');
+
+      final user = c.read(currentUserProvider)!;
+      expect(user.area?.district?.code, 'dinajpur');
+      expect(user.division, Division.rangpur);
+      expect(c.read(userStoreProvider).loadProfile('u1')?.area?.district?.code, 'dinajpur');
+    });
+
     testWidgets('a photo that is too big is refused with a message', (tester) async {
       final c = await start(
         tester,

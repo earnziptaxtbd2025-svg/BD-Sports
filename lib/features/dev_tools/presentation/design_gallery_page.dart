@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/location/area_location.dart';
+import '../../../core/location/ground_location.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/tournament/tournament_status.dart';
 import '../../../core/widgets/app_badge.dart';
 import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/ground_location_field.dart';
+import '../../../core/widgets/location_picker_field.dart';
 import '../../../core/widgets/neon_button.dart';
 import '../../../core/widgets/neon_stepper.dart';
 import '../../../core/widgets/neon_tab_bar.dart';
@@ -14,6 +19,8 @@ import '../../../core/widgets/neon_text_field.dart';
 import '../../../core/widgets/score_header.dart';
 import '../../../core/widgets/stadium_background.dart';
 import '../../../core/widgets/stat_bar.dart';
+import '../../../core/widgets/tournament_status_badge.dart';
+import '../../../core/widgets/tournament_status_timeline.dart';
 
 /// Developer tool: every design widget on one screen, to compare with the approved
 /// design on a real phone. Removed in the final release.
@@ -49,6 +56,8 @@ class _DesignGalleryPageState extends State<DesignGalleryPage> {
     'Preview',
   ];
 
+  AreaLocation? _area;
+  GroundLocation _ground = const GroundLocation();
   int _tab = 0;
   int _step = 2;
   bool _loading = false;
@@ -74,9 +83,24 @@ class _DesignGalleryPageState extends State<DesignGalleryPage> {
                 _section('Badges', _badges()),
                 _section('Input fields', _fields()),
                 _section('Stepper', _stepper()),
+                _section(
+                  'Location',
+                  LocationPickerField(
+                    value: _area,
+                    onChanged: (value) => setState(() => _area = value),
+                  ),
+                ),
+                _section(
+                  'Ground and map',
+                  GroundLocationField(
+                    value: _ground,
+                    onChanged: (value) => _ground = value,
+                  ),
+                ),
                 _section('Score header: football', _football()),
                 _section('Score header: cricket', _cricket()),
                 _section('Statistics', _stats()),
+                _section('Tournament status', _tournamentStatus()),
                 _section(
                   'Glass card',
                   GlassCard(
@@ -92,6 +116,26 @@ class _DesignGalleryPageState extends State<DesignGalleryPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _tournamentStatus() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: <Widget>[
+            for (final TournamentStatus status in TournamentStatus.values)
+              TournamentStatusBadge(status: status),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        const TournamentStatusTimeline(status: TournamentStatus.registrationOpen),
+        const SizedBox(height: AppSpacing.lg),
+        const TournamentStatusTimeline(status: TournamentStatus.cancelled),
+      ],
     );
   }
 

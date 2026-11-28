@@ -1,0 +1,90 @@
+name: Knockout (Step 1.12) CI
+
+on:
+  push:
+    paths:
+      - 'packages/bsp_knockout_*/**'
+      - 'packages/bsp_knockout_server/db/**'
+      - '.github/workflows/knockout-ci.yml'
+  pull_request:
+    paths:
+      - 'packages/bsp_knockout_*/**'
+      - 'packages/bsp_knockout_server/db/**'
+      - '.github/workflows/knockout-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  core:
+    name: core (pure Dart)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/bsp_knockout_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart analyze --no-fatal-warnings
+      - run: dart test
+
+  server:
+    name: server (engine + handlers, in-memory repository)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/bsp_knockout_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart analyze --no-fatal-warnings
+      - run: dart test
+
+  server-postgres:
+    name: server (real PostgreSQL integration)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: kb_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/kb_test
+    defaults:
+      run:
+        working-directory: packages/bsp_knockout_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart test test/pg_integration_test.dart
+
+  ui:
+    name: ui (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/bsp_knockout_ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test

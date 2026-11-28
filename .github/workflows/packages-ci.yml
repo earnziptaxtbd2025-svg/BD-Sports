@@ -1,0 +1,85 @@
+name: Packages and servers CI
+
+# Steps 1.10 to 1.13 live in their own packages. The knockout packages (Step 1.12) have
+# their own workflow, knockout-ci.yml.
+on:
+  push:
+    paths:
+      - 'packages/cricket_points_table/**'
+      - 'packages/bsp_notifications_app/**'
+      - 'services/**'
+      - '.github/workflows/packages-ci.yml'
+  pull_request:
+    paths:
+      - 'packages/cricket_points_table/**'
+      - 'packages/bsp_notifications_app/**'
+      - 'services/**'
+      - '.github/workflows/packages-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  cricket-points-table:
+    name: Cricket points table (Step 1.11)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/cricket_points_table
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+
+  notifications-app:
+    name: Notification Center app (Step 1.13)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/bsp_notifications_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+
+  notifications-server:
+    name: Notification server (Step 1.13)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/notifications_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: System SQLite (used by package:sqlite3)
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: dart pub get
+      - run: dart analyze --no-fatal-infos --no-fatal-warnings
+      - run: dart test
+
+  football-points-server:
+    name: Football points table server (Step 1.10)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/football_points_table_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: System SQLite (used by package:sqlite3)
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: dart pub get
+      - run: dart analyze --no-fatal-infos --no-fatal-warnings
+      - run: dart test

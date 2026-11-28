@@ -18,10 +18,12 @@ import '../../../core/widgets/screen_tile.dart';
 import '../../../core/widgets/search_entry_bar.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/stadium_background.dart';
+import '../application/home_providers.dart';
+import 'home_sections_view.dart';
 
-/// Home tab. Step 0.5 gives it the final look (banner, quick actions, sections). The
-/// real tournament and match lists arrive in Step 1.5, so the sections show an empty
-/// card until then.
+/// Home tab: banner and quick actions (Step 0.5), then the Step 1.5 sections (sport and
+/// location selectors, featured, today and tomorrow matches, nearby, new, upcoming,
+/// popular). Live matches arrive in Step 2.4.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -45,6 +47,7 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = context.s;
     final configured = ref.watch(backendConfiguredProvider);
+    final home = ref.watch(homeControllerProvider);
 
     return Scaffold(
       appBar: BrandAppBar(
@@ -58,7 +61,10 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: StadiumBackground(
-        child: ListView(
+        child: RefreshIndicator(
+          onRefresh: home.refresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.screenH,
             AppSpacing.md,
@@ -68,7 +74,7 @@ class HomePage extends ConsumerWidget {
           children: [
             SearchEntryBar(
               hint: s.searchHint,
-              onTap: () => _open(context, 'discover.search'),
+              onTap: () => context.push('/search'),
             ),
             const SizedBox(height: AppSpacing.md),
             PromoBanner(
@@ -117,19 +123,11 @@ class HomePage extends ConsumerWidget {
             ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            SectionHeader(
-              title: s.trendingTitle,
-              icon: Icons.local_fire_department_outlined,
-              actionLabel: s.seeAll,
-              onAction: () => _open(context, 'explore.trending'),
-            ),
-            EmptyStateCard(
-              icon: Icons.emoji_events_outlined,
-              message: s.trendingEmpty,
-              footer: AppBadge(
-                label: s.stepLabel('1.5'),
-                tone: AppBadgeTone.info,
-              ),
+            HomeSectionsView(
+              controller: home,
+              onTournamentTap: (t) => context.push(AppRoutes.tournamentPath(t.id)),
+              onSetLocation: () => context.push(AppRoutes.editProfile),
+              onViewAllTournaments: () => _open(context, 'explore.tournaments'),
             ),
             const SizedBox(height: AppSpacing.xl),
             SectionHeader(
@@ -157,6 +155,7 @@ class HomePage extends ConsumerWidget {
               _BackendStatusCard(configured: configured),
             ],
           ],
+          ),
         ),
       ),
     );

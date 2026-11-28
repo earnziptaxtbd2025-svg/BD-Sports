@@ -270,6 +270,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     description: 'Search everything by name or place.',
     titleBn: 'সার্চ',
     descriptionBn: 'নাম বা জায়গা দিয়ে সবকিছু খুঁজুন।',
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'community.feed',
@@ -296,6 +297,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     access: ScreenAccess.permission,
     permission: Permission.createTournament,
     hub: HubTab.create,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'create.team',
@@ -310,6 +312,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     access: ScreenAccess.permission,
     permission: Permission.registerTeam,
     hub: HubTab.create,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'create.club',
@@ -402,6 +405,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'আপনি যেসব টুর্নামেন্ট আয়োজন করছেন।',
     access: ScreenAccess.signedIn,
     hub: HubTab.mySports,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'mine.teams',
@@ -415,6 +419,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'আপনি যেসব দল চালান বা যেখানে খেলেন।',
     access: ScreenAccess.signedIn,
     hub: HubTab.mySports,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'mine.matches',
@@ -441,6 +446,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'আপনার দল যেখানে নিবন্ধিত।',
     access: ScreenAccess.signedIn,
     hub: HubTab.mySports,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'mine.following',
@@ -504,6 +510,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     description: 'Details, fixtures, points table and teams.',
     titleBn: 'টুর্নামেন্ট',
     descriptionBn: 'বিবরণ, খেলা, পয়েন্ট টেবিল ও দল।',
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'tournament.rules',
@@ -528,6 +535,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'এই টুর্নামেন্টে আপনার দল দিন।',
     access: ScreenAccess.permission,
     permission: Permission.registerTeam,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'tournament.awards',
@@ -612,6 +620,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'দল অনুমোদন বা বাতিল করুন।',
     access: ScreenAccess.permission,
     permission: Permission.manageRegistrations,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'manage.fixtures',
@@ -790,6 +799,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     description: 'Players, results and achievements.',
     titleBn: 'দল',
     descriptionBn: 'খেলোয়াড়, ফলাফল ও অর্জন।',
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'team.squad',
@@ -802,6 +812,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     titleBn: 'দলের খেলোয়াড় তালিকা',
     descriptionBn: 'খেলোয়াড় ও জার্সি নম্বর ঠিক করুন।',
     access: ScreenAccess.signedIn,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'team.edit',
@@ -814,6 +825,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     titleBn: 'দল সম্পাদনা',
     descriptionBn: 'নাম, লোগো ও যোগাযোগ।',
     access: ScreenAccess.signedIn,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'player.detail',
@@ -1139,6 +1151,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     titleBn: 'নোটিফিকেশন',
     descriptionBn: 'আপনার আপডেট।',
     access: ScreenAccess.signedIn,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'system.report',
@@ -1164,6 +1177,7 @@ const List<ScreenSpec> allScreens = <ScreenSpec>[
     descriptionBn: 'অ্যাডমিন ও মডারেটরদের জন্য সারসংক্ষেপ।',
     access: ScreenAccess.permission,
     permission: Permission.viewAnalytics,
+    status: ScreenStatus.built,
   ),
   ScreenSpec(
     id: 'admin.tournaments',

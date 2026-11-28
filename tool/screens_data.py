@@ -39,7 +39,7 @@ SCREENS = [
     ("community.feed", "Community feed", "/feed", "community", "feed_outlined", "3.5", PUBLIC, None, "explore", PL, "Posts, photos and updates."),
 
     # ---- Create tab ----
-    ("create.tournament", "Create a tournament", "/create/tournament", "create", "add_circle_outline", "1.3", PERM, "createTournament", "create", PL, "Quick wizard, ready in 5 to 10 minutes."),
+    ("create.tournament", "Create a tournament", "/create/tournament", "create", "add_circle_outline", "1.3", PERM, "createTournament", "create", B, "Quick wizard, ready in 5 to 10 minutes."),
     ("create.team", "Create a team", "/create/team", "create", "groups_outlined", "1.7", PERM, "registerTeam", "create", PL, "Team name, logo and players."),
     ("create.club", "Create a club", "/create/club", "create", "shield_outlined", "2.7", SIGNED_IN, None, "create", PL, "Club profile and trials."),
     ("create.playerProfile", "Player profile", "/create/player-profile", "create", "person_add_outlined", "2.5", SIGNED_IN, None, "create", PL, "Your football or cricket profile."),
@@ -49,7 +49,7 @@ SCREENS = [
     ("create.post", "Write a post", "/create/post", "create", "edit_note", "3.5", PERM, "createPost", "create", PL, "Share a photo, video or update."),
 
     # ---- My Sports tab ----
-    ("mine.tournaments", "My tournaments", "/my-sports/tournaments", "mySports", "emoji_events_outlined", "1.3", SIGNED_IN, None, "mySports", PL, "Tournaments you organize."),
+    ("mine.tournaments", "My tournaments", "/my-sports/tournaments", "mySports", "emoji_events_outlined", "1.3", SIGNED_IN, None, "mySports", B, "Tournaments you organize."),
     ("mine.teams", "My teams", "/my-sports/teams", "mySports", "groups_outlined", "1.7", SIGNED_IN, None, "mySports", PL, "Teams you manage or play in."),
     ("mine.matches", "My matches", "/my-sports/matches", "mySports", "sports_soccer", "2.1", SIGNED_IN, None, "mySports", PL, "Matches you score or play."),
     ("mine.registrations", "My registrations", "/my-sports/registrations", "mySports", "how_to_reg_outlined", "1.7", SIGNED_IN, None, "mySports", PL, "Where your teams are registered."),
@@ -59,7 +59,7 @@ SCREENS = [
     ("mine.certificates", "Certificates and trophies", "/my-sports/certificates", "mySports", "workspace_premium_outlined", "4.3", SIGNED_IN, None, "mySports", PL, "Certificates you earned."),
 
     # ---- Tournament (public) ----
-    ("tournament.detail", "Tournament", "/t/:id", "tournament", "emoji_events_outlined", "1.3", PUBLIC, None, None, PL, "Details, fixtures, points table and teams."),
+    ("tournament.detail", "Tournament", "/t/:id", "tournament", "emoji_events_outlined", "1.3", PUBLIC, None, None, B, "Details, fixtures, points table and teams."),
     ("tournament.rules", "Tournament rules", "/t/:id/rules", "tournament", "rule", "1B.1", PUBLIC, None, None, PL, "Rules set by the organizer."),
     ("tournament.register", "Register a team", "/t/:id/register", "tournament", "how_to_reg_outlined", "1.7", PERM, "registerTeam", None, PL, "Enter your team in this tournament."),
     ("tournament.awards", "Awards", "/t/:id/awards", "tournament", "workspace_premium_outlined", "2.8", PUBLIC, None, None, PL, "Top scorer, best goalkeeper and more."),

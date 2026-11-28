@@ -115,7 +115,9 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
 
         await tester.pumpWidget(
-          MaterialApp(theme: look.value, home: const DesignGalleryPage()),
+          ProviderScope(
+            child: MaterialApp(theme: look.value, home: const DesignGalleryPage()),
+          ),
         );
         await tester.pump();
         expect(tester.takeException(), isNull);

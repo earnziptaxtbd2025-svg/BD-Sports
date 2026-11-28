@@ -17,6 +17,17 @@ dependencies:
   shared_preferences: ^2.3.0
   supabase_flutter: ^2.8.0
   image_picker: ^1.1.2
+  intl: any
+  uuid: ^4.5.1
+  # Steps 1.11, 1.12 and 1.13: separate Flutter packages kept in this repository.
+  bd_sports_cricket_points_table:
+    path: packages/cricket_points_table
+  bsp_knockout_ui:
+    path: packages/bsp_knockout_ui
+  bsp_notifications_app:
+    path: packages/bsp_notifications_app
+  google_maps_flutter: ^2.10.0
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:

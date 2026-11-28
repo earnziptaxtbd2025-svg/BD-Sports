@@ -1,0 +1,18 @@
+name: bd_sports_platform
+description: "Bangladesh Sports Platform - Step 1.10: Football Points Table (Dart port)"
+version: 1.10.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.3
+  http: ^1.2.0       # used by the browser UI (web/points_table.dart) to call the API
+  path: ^1.9.0
+  sqlite3: ^2.4.0    # synchronous SQLite bindings (needs the system libsqlite3)
+  web: ^1.0.0        # DOM access for the browser UI
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

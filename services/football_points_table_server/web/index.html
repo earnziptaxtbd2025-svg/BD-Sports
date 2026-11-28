@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1226">
+  <title>Points Table · Bangladesh Sports Platform</title>
+  <link rel="stylesheet" href="/points-table.css">
+</head>
+<body>
+  <div class="pitch-glow" aria-hidden="true"></div>
+  <main class="app" id="app">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">BSP</span>
+      <span class="brand-name">Bangladesh Sports Platform</span>
+    </header>
+
+    <!-- Tournament header: filled by points_table.dart (compiled to points-table.js) -->
+    <section class="hero" id="hero" aria-live="polite" hidden></section>
+
+    <section class="panel" aria-labelledby="pt-heading">
+      <div class="panel-head">
+        <h1 id="pt-heading">Points Table</h1>
+        <span class="updated" id="updated"></span>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by group" hidden></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="tables" aria-live="polite"></div>
+      <p class="legend" id="legend" hidden>
+        MP Matches played · W Wins · D Draws · L Losses · PTS Points · GF Goals for · GA Goals against · GD Goal difference
+        · Ranked by PTS, then GD, then GF.
+      </p>
+    </section>
+  </main>
+  <script defer src="/points-table.js"></script>
+</body>
+</html>

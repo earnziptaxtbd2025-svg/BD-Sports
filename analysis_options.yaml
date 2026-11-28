@@ -1,5 +1,12 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    # Separate Dart packages and servers with their own pubspec and CI
+    # (.github/workflows/packages-ci.yml and knockout-ci.yml).
+    - packages/**
+    - services/**
+
 linter:
   rules:
     prefer_single_quotes: true

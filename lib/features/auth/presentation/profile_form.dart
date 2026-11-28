@@ -6,11 +6,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/auth/current_user_provider.dart';
-import '../../../core/auth/division.dart';
 import '../../../core/auth/photo_picker.dart';
 import '../../../core/auth/sports_role.dart';
 import '../../../core/auth/user_store.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../core/location/area_location.dart';
 import '../../../core/navigation/route_guard.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/security/input_validators.dart';
@@ -19,7 +19,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/neon_button.dart';
-import '../../../core/widgets/neon_dropdown_field.dart';
+import '../../../core/widgets/location_picker_field.dart';
 import '../../../core/widgets/neon_text_field.dart';
 import '../../../core/widgets/role_option_card.dart';
 import '../../../core/widgets/user_avatar.dart';
@@ -43,7 +43,7 @@ class ProfileForm extends ConsumerStatefulWidget {
 class _ProfileFormState extends ConsumerState<ProfileForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _name;
-  Division? _division;
+  AreaLocation? _area;
   late SportsRole _role;
   Uint8List? _photo;
   bool _photoChanged = false;
@@ -54,8 +54,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     super.initState();
     final user = ref.read(currentUserProvider);
     _name = TextEditingController(text: user?.displayName ?? '');
-    _division = user?.division;
-    _role = user?.sportsRole ?? SportsRole.fan;
+    _area = user?.area;
+    // Three roles (roadmap Step 1.1): organizer, player and fan (watcher). A person who
+    // is setting up for the first time starts as player; later the saved choice shows.
+    _role = widget.isSetup
+        ? (user?.sportsRole == SportsRole.organizer
+            ? SportsRole.organizer
+            : SportsRole.player)
+        : (user?.sportsRole ?? SportsRole.player);
     _photo = ref.read(profilePhotoProvider);
     _name.addListener(() => setState(() {}));
   }
@@ -108,7 +114,9 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     try {
       await ref.read(profileControllerProvider).save(
             name: _name.text,
-            division: _division,
+            division: _area?.division,
+            area: _area,
+            areaChanged: true,
             role: _role,
             photo: _photo,
             photoChanged: _photoChanged,
@@ -217,17 +225,9 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                   },
                 ),
                 const SizedBox(height: AppSpacing.md),
-                NeonDropdownField<Division>(
-                  label: s.profileDivision,
-                  hint: s.profileDivisionHint,
-                  prefixIcon: Icons.location_on_outlined,
-                  clearLabel: s.profileDivisionNone,
-                  value: _division,
-                  items: [
-                    for (final division in Division.values)
-                      (division, division.labelFor(s.language)),
-                  ],
-                  onChanged: (value) => setState(() => _division = value),
+                LocationPickerField(
+                  value: _area,
+                  onChanged: (value) => setState(() => _area = value),
                 ),
               ],
             ),
@@ -235,43 +235,28 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
           const SizedBox(height: AppSpacing.xl),
           Text(s.profileRoleTitle, style: t.heading),
           const SizedBox(height: AppSpacing.sm),
-          // The three cards get the same height (IntrinsicHeight gives the stretching
-          // row a height to work with).
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: RoleOptionCard(
-                    icon: Icons.emoji_events_outlined,
-                    title: s.roleOrganizerTitle,
-                    body: s.roleOrganizerBody,
-                    selected: _role == SportsRole.organizer,
-                    onTap: () => setState(() => _role = SportsRole.organizer),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: RoleOptionCard(
-                    icon: Icons.sports_soccer,
-                    title: s.rolePlayerTitle,
-                    body: s.rolePlayerBody,
-                    selected: _role == SportsRole.player,
-                    onTap: () => setState(() => _role = SportsRole.player),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: RoleOptionCard(
-                    icon: Icons.groups_outlined,
-                    title: s.roleFanTitle,
-                    body: s.roleFanBody,
-                    selected: _role == SportsRole.fan,
-                    onTap: () => setState(() => _role = SportsRole.fan),
-                  ),
-                ),
-              ],
-            ),
+          RoleOptionCard(
+            icon: Icons.emoji_events_outlined,
+            title: s.roleOrganizerTitle,
+            body: s.roleOrganizerBody,
+            selected: _role == SportsRole.organizer,
+            onTap: () => setState(() => _role = SportsRole.organizer),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          RoleOptionCard(
+            icon: Icons.sports_soccer,
+            title: s.rolePlayerTitle,
+            body: s.rolePlayerBody,
+            selected: _role == SportsRole.player,
+            onTap: () => setState(() => _role = SportsRole.player),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          RoleOptionCard(
+            icon: Icons.groups_outlined,
+            title: s.roleFanTitle,
+            body: s.roleFanBody,
+            selected: _role == SportsRole.fan,
+            onTap: () => setState(() => _role = SportsRole.fan),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(s.roleNote, style: t.caption.copyWith(fontSize: 12)),

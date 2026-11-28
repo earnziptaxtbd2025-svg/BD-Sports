@@ -10,6 +10,7 @@ import '../security/rate_limiter.dart';
 import '../sync/outbox.dart';
 import 'auth_repository.dart';
 import 'current_user_provider.dart';
+import '../location/area_location.dart';
 import 'division.dart';
 import 'preview_auth_repository.dart';
 import 'profile_sync_handler.dart';
@@ -100,23 +101,33 @@ class ProfileController {
 
   /// Saves name, division, role and (when [photoChanged]) the photo. A null [photo]
   /// with [photoChanged] true removes the photo.
+  ///
+  /// When [areaChanged] is true, [area] (null clears it) is saved and its division
+  /// replaces [division].
   Future<void> save({
     required String name,
     required Division? division,
     required SportsRole role,
     Uint8List? photo,
     bool photoChanged = false,
+    AreaLocation? area,
+    bool areaChanged = false,
   }) async {
     final current = _ref.read(currentUserProvider);
     if (current == null) {
       return;
     }
 
+    final newArea = areaChanged ? area : current.area;
+    final newDivision = areaChanged ? area?.division : division;
+
     final updated = current.copyWith(
       displayName: InputValidators.sanitizeText(name, maxLength: 60),
-      division: division,
-      clearDivision: division == null,
+      division: newDivision,
+      clearDivision: newDivision == null,
       sportsRole: role,
+      area: newArea,
+      clearArea: newArea == null,
     );
 
     final store = _ref.read(userStoreProvider);
@@ -144,6 +155,18 @@ class ProfileController {
       'display_name': updated.displayName,
       'division': updated.division?.name,
       'sports_role': updated.sportsRole.name,
+      'district_code': updated.area?.district?.code,
+      'area_kind': updated.area?.kind.name,
+      'upazila': _blank(updated.area?.upazila),
+      'union_name': _blank(updated.area?.union),
+      'village': _blank(updated.area?.village),
+      'city': _blank(updated.area?.city),
+      'thana': _blank(updated.area?.thana),
+      'ward': _blank(updated.area?.ward),
+      'area_name': _blank(updated.area?.area),
+      'road': _blank(updated.area?.road),
+      'house': _blank(updated.area?.house),
+      'details': _blank(updated.area?.details),
     });
     if (photoChanged) {
       await outbox.enqueue(ProfilePhotoSyncHandler.type, <String, dynamic>{
@@ -153,6 +176,10 @@ class ProfileController {
   }
 
   static String _encode(Uint8List bytes) => base64Encode(bytes);
+
+  /// Empty text is sent as null.
+  static String? _blank(String? text) =>
+      (text == null || text.trim().isEmpty) ? null : text;
 }
 
 final profileControllerProvider = Provider<ProfileController>(

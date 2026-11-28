@@ -56,7 +56,8 @@ void main() {
     expect(find.text('Tournaments'), findsOneWidget);
   });
 
-  testWidgets('a shared tournament link opens the tournament screen', (tester) async {
+  testWidgets('a shared link to a tournament that is not here shows a clear message',
+      (tester) async {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
 
@@ -66,7 +67,7 @@ void main() {
     container.read(appRouterProvider).go('/t/abcd2345');
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('abcd2345'), findsOneWidget);
+    expect(find.text('Tournament not found'), findsWidgets);
   });
 
   testWidgets('a broken link shows a friendly message', (tester) async {

@@ -82,9 +82,10 @@ class ProfilePage extends ConsumerWidget {
                                 label: sportsRoleTitle(s, user.sportsRole),
                                 tone: AppBadgeTone.success,
                               ),
-                              if (user.division != null)
+                              if (user.area?.district != null || user.division != null)
                                 AppBadge(
-                                  label: user.division!.labelFor(s.language),
+                                  label: user.area?.district?.labelFor(s.language) ??
+                                      user.division!.labelFor(s.language),
                                   tone: AppBadgeTone.info,
                                   icon: Icons.location_on_outlined,
                                 ),
@@ -121,6 +122,21 @@ class ProfilePage extends ConsumerWidget {
             ],
             if (Env.devToolsEnabled) ...[
               const SizedBox(height: AppSpacing.md),
+              _DevTile(
+                icon: Icons.sports_cricket_outlined,
+                title: 'Cricket points table demo',
+                path: AppRoutes.devCricketPoints,
+              ),
+              _DevTile(
+                icon: Icons.how_to_reg_outlined,
+                title: 'Team registration demo',
+                path: '/t/demo/register',
+              ),
+              _DevTile(
+                icon: Icons.fact_check_outlined,
+                title: 'Team applications demo',
+                path: '/t/demo/manage/teams',
+              ),
               _DevTile(
                 icon: Icons.admin_panel_settings_outlined,
                 title: 'Role & Permission tester',

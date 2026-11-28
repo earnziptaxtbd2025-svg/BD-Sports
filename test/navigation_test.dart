@@ -9,6 +9,7 @@ import 'package:bd_sports/core/navigation/screens.dart';
 import 'package:bd_sports/core/network/connectivity_providers.dart';
 import 'package:bd_sports/core/router/app_router.dart';
 import 'package:bd_sports/core/storage/shared_preferences_provider.dart';
+import 'package:bd_sports/features/create/presentation/create_tournament_page.dart';
 import 'package:bd_sports/features/dev_tools/presentation/screen_map_page.dart';
 import 'package:bd_sports/features/navigation/presentation/planned_screen_page.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ void main() {
     c.read(currentUserProvider.notifier).signInAs(AccountRole.member);
     await open(tester, c, '/create/tournament');
     expect(find.text('Create a tournament'), findsWidgets);
-    expect(find.byType(PlannedScreenPage), findsOneWidget);
+    expect(find.byType(CreateTournamentPage), findsOneWidget);
   });
 
   testWidgets('organizer tools open only for the organizer of that tournament', (tester) async {

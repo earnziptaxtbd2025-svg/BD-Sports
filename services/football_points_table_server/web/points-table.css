@@ -1,0 +1,168 @@
+/* Bangladesh Sports Platform — Football Points Table. Mobile-first, no external fonts or images. */
+:root {
+  --navy-900: #060c1c;
+  --navy-800: #0a1226;
+  --navy-700: #0f1b36;
+  --navy-600: #162548;
+  --line: rgba(120, 160, 255, 0.16);
+  --text: #e8eefc;
+  --muted: #8fa0c4;
+  --green: #39ff88;
+  --green-dim: rgba(57, 255, 136, 0.14);
+  --blue: #2f8bff;
+  --blue-dim: rgba(47, 139, 255, 0.16);
+  --red: #ff6b7a;
+  --radius: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy-800);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.4;
+}
+
+/* Subtle stadium-floodlight glow behind the content */
+.pitch-glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(60% 40% at 50% -5%, rgba(47, 139, 255, 0.22), transparent 70%),
+    radial-gradient(50% 35% at 50% 105%, rgba(57, 255, 136, 0.10), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 56px, rgba(57, 255, 136, 0.025) 56px 112px);
+}
+
+.app { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 14px 12px calc(28px + env(safe-area-inset-bottom)); }
+
+.brand { display: flex; align-items: center; gap: 10px; padding: 6px 4px 14px; }
+.brand-mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  font-weight: 800; font-size: 11px; letter-spacing: 0.5px; color: var(--navy-900);
+  background: linear-gradient(135deg, var(--green), #7dffb4);
+  box-shadow: 0 0 16px rgba(57, 255, 136, 0.35);
+}
+.brand-name { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* ---- Cards ---- */
+.hero, .panel {
+  background: linear-gradient(180deg, var(--navy-700), var(--navy-800));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(47, 139, 255, 0.05), 0 10px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(47, 139, 255, 0.07);
+}
+
+.hero { margin-bottom: 14px; overflow: hidden; }
+.hero-banner {
+  height: 84px; background-size: cover; background-position: center;
+  background-image: linear-gradient(120deg, var(--navy-600), var(--navy-700));
+  position: relative;
+}
+.hero-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, var(--navy-700)); }
+.hero-body { display: flex; gap: 12px; align-items: center; padding: 0 14px 14px; margin-top: -26px; position: relative; z-index: 1; }
+.logo {
+  flex: none; width: 56px; height: 56px; border-radius: 14px; overflow: hidden;
+  display: grid; place-items: center; font-weight: 800; color: var(--green);
+  background: var(--navy-900); border: 1px solid rgba(57, 255, 136, 0.45);
+  box-shadow: 0 0 14px rgba(57, 255, 136, 0.25);
+}
+.logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.2; overflow-wrap: anywhere; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
+}
+.badge.sport { color: var(--green); background: var(--green-dim); border-color: rgba(57, 255, 136, 0.35); }
+.badge.status { color: #9cc6ff; background: var(--blue-dim); border-color: rgba(47, 139, 255, 0.4); }
+.badge.status.ongoing { color: var(--green); background: var(--green-dim); border-color: rgba(57, 255, 136, 0.35); }
+.badge.status.cancelled { color: var(--red); background: rgba(255, 107, 122, 0.12); border-color: rgba(255, 107, 122, 0.4); }
+.badge.format { color: var(--muted); background: rgba(255, 255, 255, 0.04); border-color: var(--line); }
+
+.panel { padding: 14px 0 12px; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 14px 10px; }
+.panel h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+.panel h1::before { content: ""; display: inline-block; width: 4px; height: 16px; margin-right: 9px; vertical-align: -2px; border-radius: 2px; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.updated { color: var(--muted); font-size: 11px; }
+
+/* ---- Group filter chips ---- */
+.filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 14px 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+  padding: 8px 14px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy-900);
+  transition: color .15s, border-color .15s, background .15s, box-shadow .15s;
+}
+.chip:hover { color: var(--text); border-color: rgba(47, 139, 255, 0.5); }
+.chip[aria-selected="true"] { color: var(--navy-900); background: var(--green); border-color: var(--green); box-shadow: 0 0 14px rgba(57, 255, 136, 0.35); }
+.chip:focus-visible, .row-link:focus-visible, .retry:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---- Notices / empty / error ---- */
+.notice { margin: 0 14px 12px; padding: 11px 13px; border-radius: 12px; font-size: 13px; border: 1px solid var(--line); background: var(--blue-dim); color: #bcd6ff; }
+.notice.error { background: rgba(255, 107, 122, 0.10); border-color: rgba(255, 107, 122, 0.4); color: #ffc0c7; }
+.retry { margin-left: 8px; font: inherit; font-weight: 700; color: var(--navy-900); background: var(--green); border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.empty-state { margin: 6px 14px 14px; padding: 26px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+/* ---- Table ---- */
+.group-block + .group-block { margin-top: 18px; }
+.group-title { margin: 0 14px 8px; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; overscroll-behavior-x: contain; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+table.points { width: 100%; min-width: 520px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.points th, .points td { padding: 0 4px; height: 46px; text-align: center; white-space: nowrap; font-size: 13px; border-bottom: 1px solid rgba(120, 160, 255, 0.08); }
+.points thead th { height: 36px; font-size: 11px; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; background: var(--navy-900); position: sticky; top: 0; }
+.points tbody tr:last-child td { border-bottom: 0; }
+
+/* POS + TEAM stay visible while scrolling horizontally */
+.points .pos { position: sticky; left: 0; z-index: 2; width: 40px; min-width: 40px; padding: 0 4px; }
+.points .team { position: sticky; left: 40px; z-index: 2; text-align: left; width: 118px; min-width: 118px; max-width: 118px; padding: 0 6px 0 4px; box-shadow: 6px 0 10px -6px rgba(0, 0, 0, 0.6); }
+.points thead .pos, .points thead .team { z-index: 3; }
+.points tbody .pos, .points tbody .team { background: var(--navy-800); }
+.points tbody tr:nth-child(even) td { background-color: rgba(47, 139, 255, 0.035); }
+.points tbody tr:nth-child(even) .pos, .points tbody tr:nth-child(even) .team { background: #0c162d; }
+.points tbody tr:hover td { background-color: rgba(47, 139, 255, 0.10); }
+.points tbody tr:hover .pos, .points tbody tr:hover .team { background: #11204a; }
+
+.pos-num { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--muted); }
+.pos-num .tie { font-size: 10px; margin-left: 1px; opacity: .8; }
+/* Subtle top-3 distinction */
+tr.top-1 .pos-num { color: var(--navy-900); background: var(--green); box-shadow: 0 0 10px rgba(57, 255, 136, 0.45); }
+tr.top-2 .pos-num { color: var(--green); background: var(--green-dim); }
+tr.top-3 .pos-num { color: #9cc6ff; background: var(--blue-dim); }
+tr.top-1 td.team, tr.top-1 td.pos { box-shadow: inset 3px 0 0 var(--green); }
+tr.top-1 td.team { box-shadow: inset 0 0 0 transparent, 6px 0 10px -6px rgba(0, 0, 0, 0.6); }
+
+.team-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.team-logo { flex: none; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--green); background: var(--navy-600); border: 1px solid var(--line); }
+.team-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-name { overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 13px; }
+a.row-link { display: flex; align-items: center; gap: 6px; min-width: 0; color: inherit; text-decoration: none; height: 100%; }
+a.row-link:hover .team-name { color: var(--green); }
+
+.points td.pts { font-weight: 800; font-size: 15px; color: var(--green); text-shadow: 0 0 12px rgba(57, 255, 136, 0.35); }
+.points td.gd.pos-gd { color: var(--green); }
+.points td.gd.neg-gd { color: var(--red); }
+.points td.zero { color: var(--muted); }
+
+.legend { margin: 12px 14px 0; font-size: 11px; color: var(--muted); }
+
+/* Loading skeleton */
+.skeleton { margin: 0 14px; display: grid; gap: 8px; }
+.skeleton span { height: 40px; border-radius: 10px; background: linear-gradient(90deg, var(--navy-700), var(--navy-600), var(--navy-700)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (min-width: 640px) {
+  .app { padding: 24px 16px 40px; }
+  .hero-banner { height: 120px; }
+  .points th, .points td { padding: 0 9px; font-size: 14px; }
+  .points .pos { width: 48px; min-width: 48px; padding: 0 6px; }
+  .points .team { left: 48px; width: 230px; min-width: 230px; max-width: 230px; padding: 0 9px; }
+  .team-logo { width: 28px; height: 28px; }
+  .team-name { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

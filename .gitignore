@@ -19,3 +19,7 @@ android/
 *.jks
 *.keystore
 key.properties
+
+# Python
+__pycache__/
+*.pyc

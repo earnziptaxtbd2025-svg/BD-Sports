@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
+import 'neon_picker_tile.dart';
 
-/// Choice field in the style of [NeonTextField]: label above, rounded outline. Tapping
-/// it opens a list from the bottom of the screen, which is easy to use on a phone.
+/// Choice field in the style of [NeonTextField]. Tapping it opens a list from the
+/// bottom of the screen, which is easy to use on a phone.
 ///
-/// If [clearLabel] is given, the list starts with a row that clears the choice.
+/// - [clearLabel]: adds a first row that clears the choice.
+/// - A search box is shown when the list is long (more than 12 rows), or when
+///   [searchable] is true.
 class NeonDropdownField<T> extends StatelessWidget {
   const NeonDropdownField({
     super.key,
@@ -18,6 +22,9 @@ class NeonDropdownField<T> extends StatelessWidget {
     this.hint,
     this.prefixIcon,
     this.clearLabel,
+    this.searchable,
+    this.enabled = true,
+    this.isRequired = false,
   });
 
   final String label;
@@ -25,6 +32,9 @@ class NeonDropdownField<T> extends StatelessWidget {
   final String? hint;
   final IconData? prefixIcon;
   final String? clearLabel;
+  final bool? searchable;
+  final bool enabled;
+  final bool isRequired;
 
   /// The choices: value and the text shown for it.
   final List<(T, String)> items;
@@ -41,56 +51,22 @@ class NeonDropdownField<T> extends StatelessWidget {
 
   Future<void> _open(BuildContext context) async {
     final AppPalette p = context.palette;
-    final AppText t = context.appText;
-    final String? clear = clearLabel;
 
     final _Pick<T>? picked = await showModalBottomSheet<_Pick<T>>(
       context: context,
       backgroundColor: p.surface,
       isScrollControlled: true,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
-      builder: (BuildContext sheetContext) {
-        return SafeArea(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(sheetContext).size.height * 0.7,
-            ),
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.xl,
-                    AppSpacing.sm,
-                    AppSpacing.xl,
-                    AppSpacing.md,
-                  ),
-                  child: Text(label, style: t.heading),
-                ),
-                if (clear != null)
-                  ListTile(
-                    title: Text(clear, style: t.body.copyWith(color: p.textSecondary)),
-                    trailing: value == null
-                        ? Icon(Icons.check_circle, color: p.accent)
-                        : null,
-                    onTap: () => Navigator.of(sheetContext).pop(_Pick<T>(null)),
-                  ),
-                for (final (T, String) item in items)
-                  ListTile(
-                    title: Text(item.$2, style: t.body),
-                    trailing: item.$1 == value
-                        ? Icon(Icons.check_circle, color: p.accent)
-                        : null,
-                    onTap: () => Navigator.of(sheetContext).pop(_Pick<T>(item.$1)),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (BuildContext sheetContext) => _PickSheet<T>(
+        label: label,
+        items: items,
+        value: value,
+        clearLabel: clearLabel,
+        searchable: searchable ?? items.length > 12,
+      ),
     );
 
     if (picked != null) {
@@ -100,79 +76,166 @@ class NeonDropdownField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppPalette p = context.palette;
-    final AppText t = context.appText;
-    final IconData? prefix = prefixIcon;
-    final String? selected = _selectedText;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(
-            left: AppSpacing.sm,
-            bottom: AppSpacing.xs + 2,
-          ),
-          child: Text(
-            label,
-            style: t.caption.copyWith(
-              color: p.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        Semantics(
-          button: true,
-          label: label,
-          value: selected ?? hint,
-          excludeSemantics: true,
-          onTap: () => _open(context),
-          child: Material(
-            color: p.surface,
-            shape: StadiumBorder(side: BorderSide(color: p.border)),
-            child: InkWell(
-              customBorder: const StadiumBorder(),
-              onTap: () => _open(context),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: AppSpacing.minTap),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      if (prefix != null) ...<Widget>[
-                        Icon(prefix, color: p.textSecondary, size: 22),
-                        const SizedBox(width: AppSpacing.md),
-                      ],
-                      Expanded(
-                        child: Text(
-                          selected ?? hint ?? '',
-                          style: t.body.copyWith(
-                            color: selected == null ? p.textMuted : p.textPrimary,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Icon(Icons.keyboard_arrow_down, color: p.textSecondary),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+    return NeonPickerTile(
+      label: label,
+      text: _selectedText,
+      hint: hint,
+      prefixIcon: prefixIcon,
+      enabled: enabled,
+      isRequired: isRequired,
+      onTap: () => _open(context),
     );
   }
 }
 
-/// What the list returns. A wrapper, so "chosen nothing" and "list was closed" differ.
+/// What the list returns. A wrapper, so "chose nothing" and "closed the list" differ.
 class _Pick<T> {
   const _Pick(this.value);
 
   final T? value;
+}
+
+class _PickSheet<T> extends StatefulWidget {
+  const _PickSheet({
+    required this.label,
+    required this.items,
+    required this.value,
+    required this.clearLabel,
+    required this.searchable,
+  });
+
+  final String label;
+  final List<(T, String)> items;
+  final T? value;
+  final String? clearLabel;
+  final bool searchable;
+
+  @override
+  State<_PickSheet<T>> createState() => _PickSheetState<T>();
+}
+
+class _PickSheetState<T> extends State<_PickSheet<T>> {
+  final TextEditingController _query = TextEditingController();
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  List<(T, String)> get _visible {
+    final String q = _query.text.trim().toLowerCase();
+    if (q.isEmpty) {
+      return widget.items;
+    }
+    return <(T, String)>[
+      for (final (T, String) item in widget.items)
+        if (item.$2.toLowerCase().contains(q)) item,
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette p = context.palette;
+    final AppText t = context.appText;
+    final s = context.s;
+    final String? clear = widget.clearLabel;
+    final List<(T, String)> visible = _visible;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.75,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.xl,
+                AppSpacing.lg,
+                AppSpacing.xl,
+                AppSpacing.md,
+              ),
+              child: Text(widget.label, style: t.heading),
+            ),
+            if (widget.searchable)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  0,
+                  AppSpacing.lg,
+                  AppSpacing.sm,
+                ),
+                child: TextField(
+                  controller: _query,
+                  onChanged: (_) => setState(() {}),
+                  style: t.body,
+                  cursorColor: p.accent,
+                  decoration: InputDecoration(
+                    hintText: s.locSearchHint,
+                    hintStyle: t.body.copyWith(color: p.textMuted),
+                    prefixIcon: Icon(Icons.search, color: p.textSecondary),
+                    filled: true,
+                    fillColor: p.bgBase,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.md,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: AppRadius.pillAll,
+                      borderSide: BorderSide(color: p.border),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: AppRadius.pillAll,
+                      borderSide: BorderSide(color: p.border),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: AppRadius.pillAll,
+                      borderSide: BorderSide(color: p.accent, width: 1.5),
+                    ),
+                  ),
+                ),
+              ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                children: <Widget>[
+                  if (clear != null)
+                    ListTile(
+                      title: Text(clear, style: t.body.copyWith(color: p.textSecondary)),
+                      trailing: widget.value == null
+                          ? Icon(Icons.check_circle, color: p.accent)
+                          : null,
+                      onTap: () => Navigator.of(context).pop(_Pick<T>(null)),
+                    ),
+                  if (visible.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: Text(
+                        s.locNoResults,
+                        textAlign: TextAlign.center,
+                        style: t.caption,
+                      ),
+                    ),
+                  for (final (T, String) item in visible)
+                    ListTile(
+                      title: Text(item.$2, style: t.body),
+                      trailing: item.$1 == widget.value
+                          ? Icon(Icons.check_circle, color: p.accent)
+                          : null,
+                      onTap: () => Navigator.of(context).pop(_Pick<T>(item.$1)),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

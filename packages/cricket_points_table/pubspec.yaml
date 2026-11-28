@@ -1,0 +1,19 @@
+name: bd_sports_cricket_points_table
+description: Step 1.11 - Cricket Points Table (Bangladesh Sports Platform), Flutter/Dart port.
+publish_to: 'none'
+version: 1.11.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

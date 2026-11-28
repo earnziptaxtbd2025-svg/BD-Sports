@@ -20,7 +20,7 @@ SyncResult classifyDatabaseError(String? code, String message) {
   return SyncRejected(message);
 }
 
-/// Saves the name, division and role of the signed-in person on the server. Safe to
+/// Saves the name, area and role of the signed-in person on the server. Safe to
 /// send twice: it is an upsert on the person's own row.
 class ProfileSyncHandler implements SyncHandler {
   ProfileSyncHandler(this._client);
@@ -45,6 +45,18 @@ class ProfileSyncHandler implements SyncHandler {
         'display_name': data['display_name'],
         'division': data['division'],
         'sports_role': data['sports_role'],
+        'district_code': data['district_code'],
+        'area_kind': data['area_kind'],
+        'upazila': data['upazila'],
+        'union_name': data['union_name'],
+        'village': data['village'],
+        'city': data['city'],
+        'thana': data['thana'],
+        'ward': data['ward'],
+        'area_name': data['area_name'],
+        'road': data['road'],
+        'house': data['house'],
+        'details': data['details'],
       }, onConflict: 'id');
       return const SyncSuccess();
     } on PostgrestException catch (error) {

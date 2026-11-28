@@ -1,4 +1,5 @@
 import 'account_role.dart';
+import '../location/area_location.dart';
 import 'division.dart';
 import 'sports_role.dart';
 import 'tournament_role.dart';
@@ -14,6 +15,7 @@ class AppUser {
     this.phone,
     this.division,
     this.sportsRole = SportsRole.fan,
+    this.area,
   });
 
   final String id;
@@ -32,6 +34,10 @@ class AppUser {
   final Division? division;
   final SportsRole sportsRole;
 
+  /// Where the person lives, down to the village. Its division is also kept in
+  /// [division].
+  final AreaLocation? area;
+
   /// true once the person has given a name.
   bool get hasProfile => displayName.trim().isNotEmpty;
 
@@ -47,6 +53,8 @@ class AppUser {
     Division? division,
     bool clearDivision = false,
     SportsRole? sportsRole,
+    AreaLocation? area,
+    bool clearArea = false,
   }) {
     return AppUser(
       id: id,
@@ -57,6 +65,7 @@ class AppUser {
       phone: phone ?? this.phone,
       division: clearDivision ? null : (division ?? this.division),
       sportsRole: sportsRole ?? this.sportsRole,
+      area: clearArea ? null : (area ?? this.area),
     );
   }
 
@@ -70,6 +79,7 @@ class AppUser {
         'sportsRole': sportsRole.name,
         'accountRole': accountRole.name,
         'suspended': isSuspended,
+        'area': area?.toJson(),
       };
 
   /// Reads a saved profile. Returns null if the data is damaged.
@@ -99,6 +109,7 @@ class AppUser {
       phone: phone is String && phone.isNotEmpty ? phone : null,
       division: Division.fromCode(json['division'] as String?),
       sportsRole: SportsRole.fromCode(json['sportsRole'] as String?),
+      area: AreaLocation.fromJson(json['area']),
     );
   }
 }

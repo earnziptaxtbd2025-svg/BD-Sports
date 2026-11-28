@@ -3,10 +3,12 @@ import 'package:bd_sports/core/widgets/app_logo.dart';
 import 'package:bd_sports/core/widgets/stadium_background.dart';
 import 'package:bd_sports/features/dev_tools/presentation/design_gallery_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget host(Widget child) =>
-    MaterialApp(theme: AppTheme.neonNight(), home: child);
+Widget host(Widget child) => ProviderScope(
+      child: MaterialApp(theme: AppTheme.neonNight(), home: child),
+    );
 
 void main() {
   group('missing images never break the app', () {

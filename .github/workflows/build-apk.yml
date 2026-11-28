@@ -65,6 +65,22 @@ jobs:
           fi
           grep -n 'uses-permission\|<application\|allowBackup\|usesCleartextTraffic' "$MANIFEST"
 
+      # Google Maps inside the app. Runs only when the secret GOOGLE_MAPS_API_KEY is
+      # set. Without it the app still works: it shows a Maps link instead of the map.
+      - name: Add Google Maps key
+        env:
+          MAPS_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          if [ -z "$MAPS_KEY" ]; then
+            echo "No GOOGLE_MAPS_API_KEY secret: the map inside the app is off."
+            exit 0
+          fi
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q 'com.google.android.geo.API_KEY' "$MANIFEST"; then
+            sed -i "s|</application>|    <meta-data android:name=\"com.google.android.geo.API_KEY\" android:value=\"$MAPS_KEY\"/>\n    </application>|" "$MANIFEST"
+          fi
+          grep -c 'com.google.android.geo.API_KEY' "$MANIFEST"
+
       # Shared links (https://your-site/t/...) open the app when it is installed.
       # Runs only when the repository variable PUBLIC_BASE_URL is set.
       - name: Add app links for shared URLs
@@ -133,8 +149,11 @@ jobs:
           --build-number=${{ github.run_number }}
           --dart-define=DEV_TOOLS=${{ inputs.production && 'false' || 'true' }}
           --dart-define=PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }}
+          --dart-define=KNOCKOUT_API_BASE=${{ vars.KNOCKOUT_API_BASE }}
+          --dart-define=NOTIFICATIONS_API_BASE=${{ vars.NOTIFICATIONS_API_BASE }}
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
           --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+          --dart-define=MAPS_ENABLED=${{ secrets.GOOGLE_MAPS_API_KEY != '' }}
 
       - uses: actions/upload-artifact@v4
         with:
