@@ -8,6 +8,7 @@ import '../sync/sync_handler.dart';
 import 'local_registration_repository.dart';
 import 'registration_models.dart';
 import 'registration_rules.dart';
+import '../sync/pending_operation.dart';
 
 /// The calls to the server. Handlers get this small interface, so tests need
 /// no network.

@@ -7,6 +7,7 @@ import '../network/connectivity_providers.dart';
 import 'registration_models.dart';
 import 'registration_repository.dart';
 import 'team_models.dart';
+import '../auth/permission.dart';
 
 /// Works for a plain bool or an AsyncValue<bool> provider.
 bool asOnline(Object? value) {

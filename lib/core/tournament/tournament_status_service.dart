@@ -12,6 +12,7 @@ import 'tournament_status.dart';
 import '../team/approved_teams_start_check.dart';
 import 'tournament_repository.dart';
 import 'tournament_status_store.dart';
+import '../sync/pending_operation.dart';
 
 /// Extra check before a tournament starts. Null means it passes.
 typedef StartCheck = Future<String?> Function(String tournamentId);

@@ -3,6 +3,8 @@ import 'package:bd_sports/core/auth/app_user.dart';
 import 'package:bd_sports/core/tournament/status_rules.dart';
 import 'package:bd_sports/core/tournament/tournament_status.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:bd_sports/core/auth/account_role.dart';
+import 'package:bd_sports/core/auth/tournament_role.dart';
 
 AppUser _user({
   AccountRole role = AccountRole.member,

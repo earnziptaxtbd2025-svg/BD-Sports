@@ -95,5 +95,5 @@ String registrationErrorText(
 String areaSummaryText(BuildContext context, AreaLocation? area) {
   if (area == null || area.isEmpty) return '';
   final bangla = Localizations.localeOf(context).languageCode == 'bn';
-  return area.summary(bangla ? AppLanguage.bn : AppLanguage.en);
+  return area.summary(bangla ? AppLanguage.bangla : AppLanguage.english);
 }

@@ -7,6 +7,7 @@ import 'registration_rules.dart';
 import 'registration_store.dart';
 import 'team_models.dart';
 import 'tournament_info_source.dart';
+import '../auth/permission.dart';
 
 RegistrationException regError(RegistrationErrorKind k, [RuleIssue? i]) =>
     RegistrationException(k, issue: i);

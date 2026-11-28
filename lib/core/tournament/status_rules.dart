@@ -1,6 +1,7 @@
 import '../auth/access_policy.dart';
 import '../auth/app_user.dart';
 import 'tournament_status.dart';
+import '../auth/permission.dart';
 
 /// Who is acting on the status.
 enum StatusActor { organizer, admin }

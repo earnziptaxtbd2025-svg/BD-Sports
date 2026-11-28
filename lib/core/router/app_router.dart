@@ -53,6 +53,7 @@ import '../config/env.dart';
 import '../navigation/route_guard.dart';
 import '../navigation/screen_registry.dart';
 import 'app_routes.dart';
+import '../l10n/app_strings.dart';
 
 /// Tells the router to check access again when the signed-in person changes, so a
 /// screen closes when someone signs out or loses a role.

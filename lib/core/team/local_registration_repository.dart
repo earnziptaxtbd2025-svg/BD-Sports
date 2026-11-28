@@ -34,7 +34,7 @@ class LocalRegistrationRepository extends LocalRegistrationBase
 
   @override
   Future<List<Registration>> registrationsFor(String tournamentId) async {
-    final user = user();
+    final user = this.user();
     if (!canManage(user, tournamentId)) throw regError(RegistrationErrorKind.notAllowed);
     await seed(tournamentId);
     return regs().where((r) => r.tournamentId == tournamentId).toList()
@@ -43,7 +43,7 @@ class LocalRegistrationRepository extends LocalRegistrationBase
 
   @override
   Future<SubmitResult> submit(SubmitRequest r) async {
-    final user = user();
+    final user = this.user();
     final existing = registrationById(r.registrationId);
     if (existing != null) return SubmitResult(registration: existing, queued: false);
     final t = await info.load(r.tournamentId);
@@ -134,7 +134,7 @@ class LocalRegistrationRepository extends LocalRegistrationBase
     String? description,
     TeamImages images = const TeamImages.none(),
   }) async {
-    final user = user();
+    final user = this.user();
     final reg = registrationById(registrationId);
     if (reg == null) throw regError(RegistrationErrorKind.notFound);
     if (reg.applicantId != user.id) throw regError(RegistrationErrorKind.notAllowed);
@@ -192,7 +192,7 @@ class LocalRegistrationRepository extends LocalRegistrationBase
 
   @override
   Future<void> withdraw(String registrationId) async {
-    final user = user();
+    final user = this.user();
     final reg = registrationById(registrationId);
     if (reg == null) throw regError(RegistrationErrorKind.notFound);
     if (reg.applicantId != user.id) throw regError(RegistrationErrorKind.notAllowed);
@@ -214,7 +214,7 @@ class LocalRegistrationRepository extends LocalRegistrationBase
     RegistrationDecision decision, {
     String? reason,
   }) async {
-    final user = user();
+    final user = this.user();
     final reg = registrationById(registrationId);
     if (reg == null) throw regError(RegistrationErrorKind.notFound);
     if (!canManage(user, reg.tournamentId)) throw regError(RegistrationErrorKind.notAllowed);

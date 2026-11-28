@@ -48,7 +48,7 @@ mixin LocalPublicOps on LocalRegistrationBase {
   }
 
   Future<List<RegistrationEvent>> history(String registrationId) async {
-    final user = user();
+    final user = this.user();
     final reg = registrationById(registrationId);
     if (reg == null) return const [];
     if (reg.applicantId != user.id && !canManage(user, reg.tournamentId)) {

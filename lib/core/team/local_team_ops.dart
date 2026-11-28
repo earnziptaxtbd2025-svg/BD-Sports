@@ -24,7 +24,7 @@ mixin LocalTeamOps on LocalRegistrationBase {
     List<TeamPlayer> players, {
     TeamImages images = const TeamImages.none(),
   }) async {
-    final user = user();
+    final user = this.user();
     if (team.ownerId != user.id) throw regError(RegistrationErrorKind.notAllowed);
     final name = RegistrationRules.clean(team.name, maxLength: 40);
     final description = RegistrationRules.clean(team.description, maxLength: 200);
@@ -85,7 +85,7 @@ mixin LocalTeamOps on LocalRegistrationBase {
   }
 
   Future<void> deleteTeam(String teamId) async {
-    final user = user();
+    final user = this.user();
     if (regs().any((r) => r.teamId == teamId && r.status.isActive)) {
       throw regError(RegistrationErrorKind.teamInUse);
     }

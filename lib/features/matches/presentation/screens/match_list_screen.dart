@@ -5,6 +5,7 @@ import '../../domain/match_models.dart';
 import '../../l10n/match_strings.dart';
 import '../providers/match_providers.dart';
 import '../widgets/match_widgets.dart';
+import '../../data/match_repository.dart';
 
 class MatchListScreen extends ConsumerWidget {
   const MatchListScreen({super.key, required this.tournamentId});
